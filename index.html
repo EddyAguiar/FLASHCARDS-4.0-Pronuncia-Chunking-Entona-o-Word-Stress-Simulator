@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🎯 Pronúncia IELTS/TOEFL · Chunking · Entonação · Word Stress</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fc;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #1a2b4a;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            border-bottom: 3px solid #c45a32;
+            display: inline-block;
+            width: auto;
+            padding-bottom: 8px;
+        }
+
+        .header-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #2c3e66;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .exam-info {
+            background: #eef2ff;
+            border-radius: 20px;
+            padding: 16px 24px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-left: 6px solid #c45a32;
+        }
+
+        .exam-info span {
+            font-weight: bold;
+            color: #1a2b4a;
+        }
+
+        .flashcards-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            background: #1a2b4a;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .part-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .part-tab {
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .part-tab.tab-chunking { background: #2c5f7a; color: white; }
+        .part-tab.tab-stress { background: #b84a2c; color: white; }
+        .part-tab.tab-intonation { background: #2d7a5a; color: white; }
+        .part-tab.active { transform: scale(1.02); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .part-tab:hover { opacity: 0.85; transform: translateY(-2px); }
+
+        .flashcards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .flashcard {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border-top: 6px solid;
+        }
+
+        .flashcard:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+        }
+
+        .flashcard-header {
+            background: #f8fafc;
+            padding: 18px 20px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .flashcard-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.2s ease;
+            background: white;
+        }
+
+        .flashcard-content.active {
+            max-height: 900px;
+            padding: 20px;
+            transition: max-height 0.5s ease-in;
+        }
+
+        .criteria-badge {
+            background: #c45a32;
+            color: white;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .band-highlight {
+            background: #eef2ff;
+            padding: 12px;
+            border-radius: 16px;
+            margin: 15px 0;
+            border-left: 5px solid #c45a32;
+        }
+
+        .example-text {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 12px;
+            font-style: italic;
+            margin: 12px 0;
+        }
+
+        .practice-area {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .speaking-prompt {
+            background: #fff8eb;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border-left: 8px solid #c45a32;
+        }
+
+        .speaking-prompt h3 {
+            color: #1a2b4a;
+            margin-bottom: 10px;
+        }
+
+        .part-indicator {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .part-indicator.chunking { background: #2c5f7a; color: white; }
+        .part-indicator.stress { background: #b84a2c; color: white; }
+        .part-indicator.intonation { background: #2d7a5a; color: white; }
+
+        .audio-script {
+            background: #f0f4f8;
+            padding: 16px;
+            border-radius: 16px;
+            margin: 15px 0;
+            border-left: 4px solid #c45a32;
+            font-style: normal;
+        }
+
+        .audio-script strong {
+            color: #1a2b4a;
+        }
+
+        .pronunciation-tip {
+            background: #e6f7ed;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border-left: 5px solid #2d7a5a;
+            margin: 12px 0;
+        }
+
+        .chunk-markers {
+            background: #fff3e0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.05rem;
+            margin: 10px 0;
+            border: 1px dashed #c45a32;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 18px;
+            font-family: 'Segoe UI', monospace;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            resize: vertical;
+            transition: 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #c45a32;
+            box-shadow: 0 0 0 3px rgba(196, 90, 50, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #c45a32;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #a04428;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #2c3e66;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #1f2c4b;
+        }
+
+        .btn-stress {
+            background: #b84a2c;
+            color: white;
+        }
+
+        .btn-stress:hover {
+            background: #9a3a1f;
+        }
+
+        .feedback-container {
+            margin-top: 30px;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .criteria-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .criteria-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .microphone-tip {
+            background: #e0f2fe;
+            padding: 12px 18px;
+            border-radius: 20px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .exam-selector {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .exam-btn {
+            padding: 8px 24px;
+            border-radius: 30px;
+            border: 2px solid #c45a32;
+            background: transparent;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .exam-btn.active {
+            background: #c45a32;
+            color: white;
+        }
+
+        .exam-btn:hover {
+            background: #c45a32;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+            .flashcards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-container">
+    <h1>🎯 Pronúncia IELTS/TOEFL</h1>
+    <div class="subtitle">Chunking · Entonação · Word Stress — O "segredo" da fluência natural</div>
+</div>
+
+<div class="exam-info">
+    🎤 <span>A música do inglês:</span> Chunking (pausas corretas) + Word Stress (ênfase nas palavras-chave) + Entonação (subida/descida do tom).<br>
+    📌 <span>Impacto na nota:</span> Esses 3 pilares são responsáveis por até <strong>40% da sua pontuação</strong> em Pronúncia no IELTS e TOEFL.
+</div>
+
+<!-- FLASHCARDS DE PRONÚNCIA -->
+<div class="flashcards-section">
+    <div class="part-tabs">
+        <button class="part-tab tab-chunking active" onclick="showPronTab('chunking')">🔹 Chunking (Pausas)</button>
+        <button class="part-tab tab-stress" onclick="showPronTab('stress')">🔸 Word Stress (Ênfase)</button>
+        <button class="part-tab tab-intonation" onclick="showPronTab('intonation')">🔹 Entonação (Tom)</button>
+    </div>
+
+    <div id="chunking-flashcards" class="flashcards-grid">
+        <div class="flashcard" style="border-top-color: #2c5f7a;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>🧩</span> O que é Chunking?</div>
+            <div class="flashcard-content">
+                <p><strong>Chunking</strong> = dividir frases longas em blocos de ideias com pausas curtas.</p>
+                <div class="band-highlight">
+                    ✅ <strong>Por que funciona:</strong> Dá tempo para o ouvinte processar o que você diz e mostra que você pensa em blocos, não palavra por palavra.
+                </div>
+                <div class="example-text">
+                    ❌ Sem chunking: <em>"Ithinkthatstudyingabroadisagreatopportunityforyoungpeople"</em> (soa robótico)<br>
+                    ✅ Com chunking: <em>"I think that studying abroad / is a great opportunity / for young people"</em>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" style="border-top-color: #2c5f7a;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>⏱️</span> Onde fazer as pausas?</div>
+            <div class="flashcard-content">
+                <p><strong>Regra de ouro:</strong> Pause onde uma ideia se completa.</p>
+                <ul style="list-style: disc; padding-left: 20px; margin: 10px 0;">
+                    <li><strong>Antes de conjunções:</strong> "although", "because", "since"</li>
+                    <li><strong>Após introduções:</strong> "Firstly, / ..." "In my opinion, / ..."</li>
+                    <li><strong>Entre exemplos:</strong> "... such as / X, Y, and Z"</li>
+                </ul>
+                <div class="chunk-markers">
+                    📝 "To be honest, / I don't have much free time, / because I'm studying for my exam. / But when I do, / I really enjoy / going to the gym."
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" style="border-top-color: #2c5f7a;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>🏃</span> Falar rápido x Pausas</div>
+            <div class="flashcard-content">
+                <p><strong>Mito:</strong> Falar rápido = fluência.<br>
+                <strong>Verdade:</strong> Falar com pausas estratégicas = fluência natural.</p>
+                <div class="band-highlight">
+                    🔑 <strong>Dica de treino:</strong> Leia uma frase e coloque uma barra "/" onde você faria uma pausa. Depois, leia em voz alta respeitando as barras.
+                </div>
+                <div class="example-text">
+                    🎯 <strong>Exercício IELTS:</strong> "Some people argue / that the government / should invest more / in public transportation / because it reduces traffic congestion / and benefits the environment."
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="stress-flashcards" class="flashcards-grid hidden">
+        <div class="flashcard" style="border-top-color: #b84a2c;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>🔊</span> Word Stress (Sílabas)</div>
+            <div class="flashcard-content">
+                <p><strong>Stress silábico:</strong> Em palavras longas, uma sílaba é falada mais FORTE e mais ALTA.</p>
+                <div class="band-highlight">
+                    ⚠️ <strong>Erro comum:</strong> Dar ênfase na sílaba errada pode mudar o significado ou confundir o avaliador.
+                </div>
+                <div class="example-text">
+                    📌 <strong>Exemplos:</strong><br>
+                    • e·<strong>CON</strong>·o·my (ênfase no "CON")<br>
+                    • u·ni·<strong>VER</strong>·si·ty (ênfase no "VER")<br>
+                    • <strong>PHO</strong>·to·graph (ênfase no "PHO")<br>
+                    • pho·<strong>TO</strong>·gra·phy (ênfase muda para "TO")
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" style="border-top-color: #b84a2c;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>📦</span> Content Words x Function Words</div>
+            <div class="flashcard-content">
+                <p><strong>Content Words</strong> (palavras de conteúdo) recebem ênfase.</p>
+                <ul style="list-style: disc; padding-left: 20px; margin: 10px 0;">
+                    <li><strong>Content Words:</strong> substantivos, verbos principais, adjetivos, advérbios → fale mais FORTE</li>
+                    <li><strong>Function Words:</strong> artigos, preposições, pronomes, auxiliares → fale mais RÁPIDO e mais BAIXO</li>
+                </ul>
+                <div class="chunk-markers">
+                    🔊 "The <strong>GOVERNMENT</strong> should <strong>INVEST</strong> more in <strong>PUBLIC</strong> <strong>TRANSPORT</strong>."
+                </div>
+                <p style="margin-top:8px;">(As palavras em CAIXA ALTA são as que recebem ênfase)</p>
+            </div>
+        </div>
+
+        <div class="flashcard" style="border-top-color: #b84a2c;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>🎯</span> Exercício de Stress</div>
+            <div class="flashcard-content">
+                <p><strong>Treino:</strong> Leia a frase abaixo batendo o pé ou palmas nas palavras-chave.</p>
+                <div class="band-highlight">
+                    👊 "I <strong>BELIEVE</strong> that <strong>ONLINE</strong> education is <strong>JUST</strong> as <strong>EFFECTIVE</strong> as <strong>TRADITIONAL</strong> learning."
+                </div>
+                <div class="example-text">
+                    📌 <strong>Pergunta real IELTS:</strong> "Do you think <strong>TELEVISION</strong> has a <strong>POSITIVE</strong> or <strong>NEGATIVE</strong> influence on <strong>CHILDREN</strong>?"
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="intonation-flashcards" class="flashcards-grid hidden">
+        <div class="flashcard" style="border-top-color: #2d7a5a;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>⬇️</span> Entonação Descendente</div>
+            <div class="flashcard-content">
+                <p><strong>Tom caindo (↘︎):</strong> Usado ao finalizar uma frase declarativa ou concluir uma ideia.</p>
+                <div class="band-highlight">
+                    ✅ <strong>Por que é importante:</strong> Mostra ao avaliador que você terminou seu pensamento. Transmite confiança e autoridade.
+                </div>
+                <div class="example-text">
+                    📌 <strong>Exemplo:</strong> "I strongly believe that studying abroad is a life-changing experience ↘︎"<br>
+                    (A voz <strong>desce</strong> no final para indicar conclusão)
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard" style="border-top-color: #2d7a5a;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>⬆️</span> Entonação Ascendente</div>
+            <div class="flashcard-content">
+                <p><strong>Tom subindo (↗︎):</strong> Usado para listas, perguntas retóricas ou quando a ideia ainda não terminou.</p>
+                <div class="band-highlight">
+                    📋 <strong>Listas:</strong> "I like apples ↗︎, bananas ↗︎, and oranges ↘︎" (o tom sobe nos itens e desce no último)
+                </div>
+                <div class="example-text">
+                    ❓ <strong>Pergunta retórica:</strong> "Isn't that a great idea ↗︎?" (tom sobe no final)
+                </div>
+                <p style="margin-top:8px;">⚠️ <strong>Cuidado:</strong> Usar tom ascendente no final de uma resposta pode parecer que você não tem certeza do que disse.</p>
+            </div>
+        </div>
+
+        <div class="flashcard" style="border-top-color: #2d7a5a;" onclick="toggleCard(this)">
+            <div class="flashcard-header"><span>🎭</span> Entonação e Emoção</div>
+            <div class="flashcard-content">
+                <p><strong>A entonação transmite atitude:</strong> entusiasmo, dúvida, convicção, surpresa.</p>
+                <div class="band-highlight">
+                    🔥 <strong>Para nota alta:</strong> Use tom <strong>entusiasmado</strong> e <strong>convincente</strong> em perguntas de opinião (TOEFL Task 1, IELTS Part 3).
+                </div>
+                <div class="example-text">
+                    🎤 <strong>Exemplo (entusiasmo):</strong> "I absolutely <strong>LOVE</strong> this idea! It's <strong>FANTASTIC</strong>!"<br>
+                    🎤 <strong>Exemplo (dúvida):</strong> "Hmm, I'm not so sure about that..."
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SIMULADOR DE PERGUNTAS REAIS -->
+<div class="practice-area">
+    <div class="speaking-prompt" id="dynamicPromptArea">
+        <h3>🎤 Simulador IELTS/TOEFL — Perguntas Reais</h3>
+        <div id="partIndicator" class="part-indicator chunking">🔹 Chunking · Técnica em foco</div>
+        
+        <!-- Seletor de Exame -->
+        <div class="exam-selector">
+            <button class="exam-btn active" onclick="setExam('toefl')">📘 TOEFL</button>
+            <button class="exam-btn" onclick="setExam('ielts')">📙 IELTS</button>
+        </div>
+
+        <p id="promptText"><strong>Pergunta:</strong> Clique em "Nova Pergunta" para gerar um tópico.</p>
+        <div id="audioScriptContainer" class="audio-script hidden">
+            <strong>🎧 Áudio (simulado):</strong> <span id="audioScriptContent"></span>
+        </div>
+        
+        <!-- Dica de Pronúncia específica -->
+        <div id="pronunciationTip" class="pronunciation-tip">
+            💡 <strong>Foco de pronúncia:</strong> <span id="focusTip">Pratique as pausas (/) e a entonação descendente no final.</span>
+        </div>
+        
+        <p id="taskDescription"><strong>Dica específica:</strong> Siga a estrutura da tarefa (prep + resposta).</p>
+    </div>
+
+    <div class="part-tabs" style="margin-bottom: 20px;">
+        <button class="part-tab tab-chunking active" onclick="setActivePronTab('chunking')">🧩 Chunking</button>
+        <button class="part-tab tab-stress" onclick="setActivePronTab('stress')">🔊 Word Stress</button>
+        <button class="part-tab tab-intonation" onclick="setActivePronTab('intonation')">⬇️ Entonação</button>
+    </div>
+
+    <textarea id="speakingAnswer" placeholder="Escreva sua resposta (ou anotações). Depois, leia em voz alta aplicando a técnica de pronúncia selecionada..."></textarea>
+
+    <div class="button-group">
+        <button class="btn btn-primary" onclick="evaluatePronunciation()">🎯 Avaliar Pronúncia</button>
+        <button class="btn btn-secondary" onclick="clearSpeaking()">🗑️ Limpar texto</button>
+        <button class="btn btn-stress" onclick="generateRealQuestion()">🔄 Nova Pergunta (Real)</button>
+    </div>
+
+    <div class="microphone-tip">
+        🎙️ <strong>GRAVE SUA VOZ:</strong> Leia a resposta em voz alta, aplique a técnica e depois compare com as dicas abaixo.
+    </div>
+
+    <div id="feedbackSpeakingArea" class="feedback-container" style="display: none;"></div>
+</div>
+
+<footer style="text-align:center; margin-top:40px; color:#777;">
+    Material criado para estudo — Foco em Pronúncia (Chunking, Entonação, Word Stress)<br>
+    <span class="copyright">© @InglêsFácilGratuito</span><br>
+    Perguntas baseadas em exames reais IELTS e TOEFL (2024-2026).
+</footer>
+
+<script>
+    // ========== BANCO DE PERGUNTAS REAIS IELTS E TOEFL ==========
+    const realQuestions = {
+        toefl: {
+            chunking: [
+                { 
+                    question: "Do you agree or disagree with the following statement: Children should start school at an older age. Use specific reasons and examples.",
+                    focus: "Pratique pausas após 'I agree/disagree', 'because', e 'for example'."
+                },
+                { 
+                    question: "Some people prefer to study in a group. Others prefer to study alone. Which do you prefer? Explain why.",
+                    focus: "Pause após 'I prefer', 'firstly', e 'in addition'. Use tom descendente no final."
+                },
+                { 
+                    question: "Do you think universities should require all students to take physical education classes? Why or why not?",
+                    focus: "Separe em blocos: posição / razão 1 / exemplo / razão 2 / conclusão."
+                }
+            ],
+            stress: [
+                { 
+                    question: "Some people think that technology has made our lives more complicated. Do you agree or disagree?",
+                    focus: "Dê ênfase em 'TECHNOLOGY', 'COMPLICATED', 'AGREE', 'DISAGREE'."
+                },
+                { 
+                    question: "Would you rather live in a big city or a small town? Explain your choice.",
+                    focus: "Destaque 'BIG CITY', 'SMALL TOWN', 'PREFER', 'BECAUSE'."
+                }
+            ],
+            intonation: [
+                { 
+                    question: "What is the most important quality in a good leader? Use examples to explain.",
+                    focus: "Use tom ascendente na lista de qualidades e descendente no final da resposta."
+                },
+                { 
+                    question: "Do you agree with the following statement: The best way to learn is by making mistakes. Explain.",
+                    focus: "Termine com tom descendente para mostrar convicção."
+                }
+            ]
+        },
+        ielts: {
+            chunking: [
+                { 
+                    question: "Describe a memorable journey you have taken. You should say: where you went, who you went with, what happened, and explain why it was memorable.",
+                    focus: "Pause entre cada parte da pergunta: 'where' / 'who' / 'what' / 'why'."
+                },
+                { 
+                    question: "Let's talk about education. What are the advantages of studying abroad?",
+                    focus: "Separe em blocos: 'first advantage' / 'second advantage' / 'overall'."
+                }
+            ],
+            stress: [
+                { 
+                    question: "How has technology changed the way people work in the last 20 years?",
+                    focus: "Dê ênfase em 'TECHNOLOGY', 'CHANGED', 'WORK', 'LAST 20 YEARS'."
+                },
+                { 
+                    question: "What are the causes and effects of climate change?",
+                    focus: "Destaque 'CAUSES', 'EFFECTS', 'CLIMATE CHANGE'."
+                }
+            ],
+            intonation: [
+                { 
+                    question: "Do you think that art and music are important subjects in schools? Why?",
+                    focus: "Use tom ascendente para listar razões e descendente para concluir."
+                },
+                { 
+                    question: "Some people say that we should eat less meat. What is your opinion?",
+                    focus: "Mostre convicção com tom descendente em sua opinião principal."
+                }
+            ]
+        }
+    };
+
+    // ========== VARIÁVEIS DE CONTROLE ==========
+    let currentExam = 'toefl';
+    let currentPronTab = 'chunking';
+    let currentQuestionObj = null;
+
+    // ========== FUNÇÕES ==========
+    function setExam(exam) {
+        currentExam = exam;
+        document.querySelectorAll('.exam-btn').forEach(btn => btn.classList.remove('active'));
+        if (exam === 'toefl') document.querySelector('.exam-btn:first-child').classList.add('active');
+        else document.querySelector('.exam-btn:last-child').classList.add('active');
+        generateRealQuestion();
+    }
+
+    function setActivePronTab(tab) {
+        currentPronTab = tab;
+        document.querySelectorAll('.part-tab.tab-chunking, .part-tab.tab-stress, .part-tab.tab-intonation').forEach(t => t.classList.remove('active'));
+        if (tab === 'chunking') document.querySelector('.tab-chunking').classList.add('active');
+        else if (tab === 'stress') document.querySelector('.tab-stress').classList.add('active');
+        else if (tab === 'intonation') document.querySelector('.tab-intonation').classList.add('active');
+        updateIndicator(tab);
+        generateRealQuestion();
+    }
+
+    function updateIndicator(tab) {
+        const indicator = document.getElementById('partIndicator');
+        indicator.className = `part-indicator ${tab}`;
+        const labels = {
+            chunking: '🧩 Chunking · Pausas e ritmo',
+            stress: '🔊 Word Stress · Ênfase nas palavras-chave',
+            intonation: '⬇️ Entonação · Subida e descida do tom'
+        };
+        indicator.textContent = labels[tab] || labels.chunking;
+    }
+
+    function showPronTab(tab) {
+        document.getElementById('chunking-flashcards').classList.add('hidden');
+        document.getElementById('stress-flashcards').classList.add('hidden');
+        document.getElementById('intonation-flashcards').classList.add('hidden');
+        
+        if (tab === 'chunking') document.getElementById('chunking-flashcards').classList.remove('hidden');
+        else if (tab === 'stress') document.getElementById('stress-flashcards').classList.remove('hidden');
+        else if (tab === 'intonation') document.getElementById('intonation-flashcards').classList.remove('hidden');
+
+        document.querySelectorAll('.part-tab.tab-chunking, .part-tab.tab-stress, .part-tab.tab-intonation').forEach(t => t.classList.remove('active'));
+        if (tab === 'chunking') document.querySelector('.tab-chunking').classList.add('active');
+        else if (tab === 'stress') document.querySelector('.tab-stress').classList.add('active');
+        else if (tab === 'intonation') document.querySelector('.tab-intonation').classList.add('active');
+    }
+
+    function toggleCard(card) {
+        const content = card.querySelector('.flashcard-content');
+        if (content) content.classList.toggle('active');
+    }
+
+    function generateRealQuestion() {
+        const examData = realQuestions[currentExam];
+        if (!examData) return;
+
+        const questionsArray = examData[currentPronTab] || examData.chunking;
+        if (!questionsArray || questionsArray.length === 0) return;
+
+        const randomIndex = Math.floor(Math.random() * questionsArray.length);
+        currentQuestionObj = { ...questionsArray[randomIndex], exam: currentExam, tab: currentPronTab };
+
+        document.getElementById("promptText").innerHTML = `<strong>📢 Pergunta (${currentExam.toUpperCase()}):</strong> ${currentQuestionObj.question}`;
+
+        // Atualiza dica de pronúncia
+        const focusTip = document.getElementById('focusTip');
+        const tipMap = {
+            chunking: '🧩 Pratique as pausas (/) nos momentos certos. Respire onde a ideia se completa.',
+            stress: '🔊 Dê ênfase nas palavras-chave (substantivos, verbos, adjetivos). Fale mais forte nelas.',
+            intonation: '⬇️⬆️ Use tom descendente no final das frases e ascendente em listas ou perguntas retóricas.'
+        };
+        focusTip.textContent = currentQuestionObj.focus || tipMap[currentPronTab] || 'Aplique a técnica de pronúncia selecionada.';
+
+        // Esconde áudio simulado (não temos áudio real)
+        document.getElementById('audioScriptContainer').classList.add('hidden');
+
+        let taskMsg = "";
+        if (currentExam === 'toefl') {
+            taskMsg = "🗣️ TOEFL: 15-30s preparo · 45-60s resposta. Leia em voz alta aplicando a técnica de pronúncia.";
+        } else {
+            taskMsg = "🗣️ IELTS: 1 minuto preparo · 1-2 minutos resposta. Foque na técnica de pronúncia selecionada.";
+        }
+        document.getElementById("taskDescription").innerHTML = taskMsg;
+        document.getElementById("feedbackSpeakingArea").style.display = 'none';
+    }
+
+    function clearSpeaking() {
+        document.getElementById('speakingAnswer').value = '';
+        document.getElementById('feedbackSpeakingArea').style.display = 'none';
+    }
+
+    // ========== AVALIADOR DE PRONÚNCIA ==========
+    function evaluatePronunciation() {
+        const answer = document.getElementById('speakingAnswer').value.trim();
+        if (answer.length === 0) {
+            alert("Por favor, escreva sua resposta para receber feedback de pronúncia.");
+            return;
+        }
+
+        if (!currentQuestionObj) generateRealQuestion();
+
+        const wordCount = answer.split(/\s+/).filter(w => w.length > 0).length;
+        const sentences = answer.split(/[.!?]\s+/).filter(s => s.length > 0);
+        
+        // ========== ANÁLISE DE CHUNKING ==========
+        let chunkingScore = 5;
+        let chunkingFeedback = [];
+        const hasCommas = /,/.test(answer);
+        const hasTransitions = /\b(however|moreover|furthermore|consequently|on the other hand|in addition|nevertheless|as a result|for instance|firstly|secondly|finally|in conclusion|to be honest|well|actually)\b/i.test(answer);
+        
+        if (sentences.length >= 3 && hasTransitions) {
+            chunkingScore = 7;
+            chunkingFeedback.push("✅ Boa divisão em blocos! Você usou transições e frases bem estruturadas.");
+        } else if (sentences.length >= 2) {
+            chunkingScore = 5.5;
+            chunkingFeedback.push("📌 Tente usar mais conectores para criar pausas naturais (however, moreover, for example).");
+        } else {
+            chunkingScore = 4;
+            chunkingFeedback.push("⚠️ Sua resposta parece uma frase longa. Divida em blocos menores com pausas.");
+        }
+
+        // ========== ANÁLISE DE WORD STRESS ==========
+        let stressScore = 5;
+        let stressFeedback = [];
+        const hasContentWords = /\b(important|significant|different|technology|education|environment|government|society|development|opportunity|experience|benefit|challenge|solution|problem|research|study|university|student|teacher|parent|child|future|global|local|community|culture|economy|health|quality|policy|system|process|change|growth|impact|issue|factor|approach|method|strategy|resource|skill|knowledge)\b/i.test(answer);
+        
+        if (hasContentWords && wordCount > 40) {
+            stressScore = 7;
+            stressFeedback.push("✅ Boa variedade de palavras de conteúdo. Lembre-se de falá-las com MAIS ÊNFASE.");
+        } else if (hasContentWords) {
+            stressScore = 5.5;
+            stressFeedback.push("📌 Você usou boas palavras, mas tente expandir mais o vocabulário.");
+        } else {
+            stressScore = 4;
+            stressFeedback.push("⚠️ Use mais substantivos e adjetivos específicos para mostrar domínio de vocabulário.");
+        }
+
+        // ========== ANÁLISE DE ENTONAÇÃO ==========
+        let intonationScore = 5;
+        let intonationFeedback = [];
+        const hasList = /\b(for example|such as|including|like|especially|particularly|specifically)\b/i.test(answer);
+        const hasOpinion = /\b(I think|I believe|in my opinion|from my perspective|agree|disagree|prefer|support|oppose)\b/i.test(answer);
+        
+        if (hasOpinion && sentences.length >= 2) {
+            intonationScore = 7;
+            intonationFeedback.push("✅ Ótimo! Sua opinião está clara. Use tom descendente no final para mostrar convicção.");
+        } else if (hasOpinion) {
+            intonationScore = 5.5;
+            intonationFeedback.push("📌 Adicione mais frases para criar contraste de tom (ex: lista com tom ascendente, conclusão com tom descendente).");
+        } else {
+            intonationScore = 4.5;
+            intonationFeedback.push("⚠️ Expresse sua opinião claramente para praticar a entonação descendente no final.");
+        }
+
+        // ========== SCORE FINAL ==========
+        let avgScore = (chunkingScore + stressScore + intonationScore) / 3;
+        let predictedScore = Math.min(30, Math.max(10, Math.round(avgScore * 4.3)));
+
+        // ========== MENSAGEM PERSONALIZADA ==========
+        let scoreMessage = "";
+        if (predictedScore >= 26) {
+            scoreMessage = "🌟 Excelente! Você domina os 3 pilares. Continue praticando com perguntas mais complexas.";
+        } else if (predictedScore >= 20) {
+            scoreMessage = "📈 Bom progresso! Foque no pilar mais fraco identificado abaixo.";
+        } else {
+            scoreMessage = "📖 Continue treinando! Use os flashcards para entender cada técnica e grave sua voz para comparar.";
+        }
+
+        // ========== TÉCNICA ESPECÍFICA ==========
+        let techniqueAdvice = "";
+        if (currentPronTab === 'chunking') {
+            techniqueAdvice = "🧩 <strong>Treino de Chunking:</strong> Leia sua resposta e coloque uma barra (/) onde faria uma pausa. Depois, leia em voz alta respeitando as barras.";
+        } else if (currentPronTab === 'stress') {
+            techniqueAdvice = "🔊 <strong>Treino de Word Stress:</strong> Sublinhe as palavras-chave e leia a frase batendo palmas nelas. Grave e compare.";
+        } else {
+            techniqueAdvice = "⬇️⬆️ <strong>Treino de Entonação:</strong> Use ↗︎ (sobe) para itens da lista e ↘︎ (desce) no final. Marque no texto e leia em voz alta.";
+        }
+
+        // ========== HTML DO FEEDBACK ==========
+        let html = `
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 20px;">
+                <div>
+                    <span class="score-badge" style="background:#c45a3220; color:#7a2e17;">📝 ${wordCount} palavras | ${currentExam.toUpperCase()} | ${currentPronTab}</span>
+                    <span class="score-badge" style="background:#1a2b4a20; color:#1a2b4a;">🎯 Score Pronúncia: ${predictedScore}/30</span>
+                </div>
+            </div>
+            <div class="band-highlight">
+                <strong>💡 ${scoreMessage}</strong><br>
+                <strong>Pergunta:</strong> ${currentQuestionObj.question.substring(0, 120)}...
+            </div>
+            <h4>🔍 Feedback por pilar de pronúncia</h4>
+            <ul class="criteria-list">
+                <li><strong>🧩 Chunking (pausas):</strong> ${chunkingFeedback.join(' ')}</li>
+                <li><strong>🔊 Word Stress (ênfase):</strong> ${stressFeedback.join(' ')}</li>
+                <li><strong>⬇️ Entonação (tom):</strong> ${intonationFeedback.join(' ')}</li>
+            </ul>
+            <div class="pronunciation-tip">
+                <strong>🎯 Exercício recomendado:</strong> ${techniqueAdvice}
+            </div>
+            <div class="example-text">
+                <strong>📌 Para melhorar ainda mais:</strong><br>
+                • <strong>Chunking:</strong> Leia em voz alta com uma caneta marcando as pausas.<br>
+                • <strong>Word Stress:</strong> Use o site <em>YouGlish</em> para ouvir nativos falando as palavras.<br>
+                • <strong>Entonação:</strong> Faça shadowing (imitação) de falantes nativos.
+            </div>
+        `;
+
+        const feedbackDiv = document.getElementById('feedbackSpeakingArea');
+        feedbackDiv.innerHTML = html;
+        feedbackDiv.style.display = 'block';
+        feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ========== INICIALIZAÇÃO ==========
+    window.onload = () => {
+        showPronTab('chunking');
+        setActivePronTab('chunking');
+        generateRealQuestion();
+
+        // Abre o primeiro flashcard de cada grupo
+        document.querySelectorAll('.flashcards-grid').forEach(grid => {
+            const firstCard = grid.querySelector('.flashcard');
+            if (firstCard) {
+                const content = firstCard.querySelector('.flashcard-content');
+                if (content) content.classList.add('active');
+            }
+        });
+    };
+</script>
+</body>
+</html>
